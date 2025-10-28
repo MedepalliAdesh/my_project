@@ -1,0 +1,39 @@
+# .github/workflows/main.yml
+
+# 1. Workflow Name
+name: CI Workflow for Python App
+
+# 2. Trigger Event
+on:
+  push:
+    branches: [ "main" ] # Runs on pushes to the main branch
+
+# 3. Jobs
+jobs:
+  # Define a job called "build-and-test"
+  build-and-test:
+    # Specify the runner (virtual environment)
+    runs-on: ubuntu-latest
+
+    # 4. Steps within the job
+    steps:
+      # Step 1: Checks out your repository's code
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      # Step 2: Sets up the Python environment
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      # Step 3: Installs project dependencies (e.g., from a requirements.txt file)
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Runs the tests (e.g., using pytest)
+      - name: Run tests
+        run: |
+          pytest
